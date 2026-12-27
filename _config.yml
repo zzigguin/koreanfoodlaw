@@ -1,9 +1,8 @@
 title: Korean Food & Farm Law
 description: Korea's food and agriculture laws, one at a time, explained in plain English.
-# When the custom domain is ready: set url to it, set baseurl to "", set preview to false, and add the CNAME file.
-url: https://www.gohng.com
-baseurl: /koreanfoodlaw
-preview: true
+url: https://law.ax.or.kr
+baseurl: ""
+preview: false
 lang: en
 timezone: Asia/Seoul
 permalink: /:title/
