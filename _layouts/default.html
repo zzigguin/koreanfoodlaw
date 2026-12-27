@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if site.preview %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 9h9l3 3h12v15H4z' fill='%23CFE3D2'/%3E%3Cpath d='M9 17h14M9 21h9' stroke='%23274036' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=Noto+Sans+KR:wght@400&display=swap">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="col">
+    <a class="brand" href="{{ '/' | relative_url }}">Korean Food &amp; Farm Law</a>
+    <nav aria-label="Main"><a href="{{ '/' | relative_url }}#laws">All laws</a><a href="{{ '/about/' | relative_url }}">About</a></nav>
+  </div></header>
+  <main id="main">{{ content }}</main>
+  <footer class="foot"><div class="col">
+    <p>Personal summaries for general understanding. Not an official interpretation or legal advice. The Korean text at <a href="https://www.law.go.kr">law.go.kr</a> is what counts.</p>
+    <p><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+  </div></footer>
+</body>
+</html>

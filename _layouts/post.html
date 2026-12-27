@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign topic = site.data.topics | where: "id", page.topic | first %}
+<article class="col post" style="--tab: {{ topic.color }}">
+  <p class="tab"><a href="{{ '/' | relative_url }}#{{ topic.id }}">{{ topic.name }}</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="sub">{{ page.subtitle }}</p>
+  <dl class="facts">
+    <div><dt>Korean name</dt><dd lang="ko">{{ page.law_ko }}</dd></div>
+    <div><dt>Version covered</dt><dd>Act No. {{ page.act_no }}, effective {{ page.effective | date: "%-d %B %Y" }}</dd></div>
+    <div><dt>Published</dt><dd>{{ page.date | date: "%-d %B %Y" }}{% if page.checked %}, last checked {{ page.checked | date: "%-d %B %Y" }}{% endif %}</dd></div>
+  </dl>
+  <div class="body">{{ content }}</div>
+  {% assign same = site.posts | where: "topic", page.topic | sort: "title" %}
+  {% if same.size > 1 %}
+  <aside class="more"><h2>More on {{ topic.name | downcase }}</h2><ul>
+    {% for p in same %}{% if p.url != page.url %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}
+  </ul></aside>
+  {% endif %}
+</article>

@@ -1,0 +1,7 @@
+- {id: land, name: Land and countryside, color: "#CFE3D2", note: "Who may own farmland, how rural areas are planned, and what counts as pasture."}
+- {id: farmers, name: Farmers and farm business, color: "#F2DFB4", note: "Payments, insurance, labour, cooperatives and the people starting out."}
+- {id: crops, name: "Crops, seeds and inputs", color: "#DCE7B8", note: "Rice, ginseng, tea and flowers, and the seeds, fertilizers and pesticides behind them."}
+- {id: livestock, name: Livestock and animals, color: "#F1D0C8", note: "Farm licences, animal disease, welfare, feed, milk and horses."}
+- {id: food, name: Food and drink, color: "#F3CFDB", note: "Kimchi, traditional liquor, hansik, restaurants and food education."}
+- {id: markets, name: Quality and markets, color: "#CBDDEE", note: "Grades, organic certification, wholesale markets and direct sales."}
+- {id: technology, name: Farm technology, color: "#D9D3EC", note: "Smart farms, machinery, green-bio and research funding."}

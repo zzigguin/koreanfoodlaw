@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<div class="col">
+  <section class="intro">
+    <h1>Korea's food and farm laws, in plain English</h1>
+    <p>{{ site.posts.size }} laws so far. Each page says what the law is for, what it requires, who it affects and which version it describes.</p>
+    <label for="q">Find a law</label>
+    <input id="q" type="search" placeholder="kimchi, farmland, 농지법" autocomplete="off">
+    <p id="none" hidden>No law matches that. Try a shorter word, or the Korean name.</p>
+  </section>
+  <div id="laws">
+  {% for t in site.data.topics %}
+    {% assign list = site.posts | where: "topic", t.id | sort: "law_en" %}
+    {% if list.size > 0 %}
+    <section class="group" id="{{ t.id }}" style="--tab: {{ t.color }}">
+      <h2 class="tab">{{ t.name }}</h2>
+      <div class="sheet">
+        <p class="note">{{ t.note }}</p>
+        <ul class="laws">
+        {% for p in list %}
+          <li data-k="{{ p.title | append: ' ' | append: p.law_en | append: ' ' | append: p.law_ko | append: ' ' | append: p.subtitle | downcase | escape }}">
+            <a href="{{ p.url | relative_url }}">{{ p.law_en }}</a> <span lang="ko">{{ p.law_ko }}</span>
+            <p>{{ p.subtitle }}</p>
+          </li>
+        {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+  {% endfor %}
+  </div>
+</div>
+<script>
+const q=document.getElementById('q'),groups=[...document.querySelectorAll('.group')],none=document.getElementById('none');
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().split(/\s+/);let any=false;
+  for(const g of groups){let n=0;for(const li of g.querySelectorAll('li')){const ok=w.every(x=>li.dataset.k.includes(x));li.hidden=!ok;if(ok)n++}g.hidden=!n;any=any||n>0}
+  none.hidden=any});
+</script>
